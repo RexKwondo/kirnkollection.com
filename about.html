@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Kevin Kirn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
+  .about-photo {
+    position: relative; aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2412 60%, #1a1208 100%);
+    border-radius: 4px; overflow: hidden;
+  }
+  .about-photo::before {
+    content: 'KK';
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 120px;
+    color: rgba(200,169,110,0.1); letter-spacing: 0.1em;
+  }
+  .photo-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 32px;
+    background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 100%);
+  }
+  .photo-caption-name { font-family: var(--font-display); font-size: 28px; letter-spacing: 0.05em; }
+  .photo-caption-title { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-top: 4px; }
+  .about-content { padding-top: 20px; }
+  .about-lead { font-family: var(--font-display); font-size: clamp(32px, 4vw, 52px); line-height: 1.05; letter-spacing: 0.03em; margin-bottom: 40px; }
+  .about-lead em { font-style: normal; color: var(--accent); }
+  .about-body { font-size: 16px; line-height: 1.9; color: rgba(244,241,235,0.65); margin-bottom: 24px; }
+  .skills-section { margin-top: 56px; padding-top: 56px; border-top: 1px solid rgba(244,241,235,0.08); }
+  .skills-label { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 32px; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .skill-tag {
+    padding: 14px 20px;
+    border: 1px solid rgba(244,241,235,0.1);
+    border-radius: 2px;
+    font-size: 13px; letter-spacing: 0.08em;
+    color: rgba(244,241,235,0.7);
+    transition: border-color 0.2s, color 0.2s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--white); }
+  .skill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .values-section { margin-top: 80px; }
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(244,241,235,0.08); }
+  .value-item { background: var(--black); padding: 40px 32px; }
+  .value-num { font-family: var(--font-display); font-size: 36px; color: rgba(200,169,110,0.3); margin-bottom: 16px; }
+  .value-title { font-family: var(--font-display); font-size: 20px; letter-spacing: 0.05em; margin-bottom: 12px; }
+  .value-desc { font-size: 13px; line-height: 1.7; color: var(--muted); }
+  .experience-section { margin-top: 100px; }
+  .exp-item { display: grid; grid-template-columns: 160px 1fr; gap: 40px; padding: 32px 0; border-top: 1px solid rgba(244,241,235,0.08); }
+  .exp-year { font-family: var(--font-display); font-size: 18px; color: var(--accent); padding-top: 4px; }
+  .exp-title { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.03em; margin-bottom: 8px; }
+  .exp-co { font-size: 13px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .exp-desc { font-size: 14px; line-height: 1.7; color: rgba(244,241,235,0.55); }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">Kevin Kirn</a>
+  <ul class="nav-links">
+    <li><a href="work.html">Work</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <p class="page-hero-label">About</p>
+  <h1 class="page-hero-title" style="opacity:0;animation:fadeUp 0.8s 0.3s forwards;">Kevin<br>Kirn</h1>
+  <p class="page-hero-sub" style="opacity:0;animation:fadeUp 0.8s 0.5s forwards;">Designer. Problem solver. Self-taught and still learning — because the best designers never stop.</p>
+</div>
+
+<section class="section">
+  <div class="about-grid reveal">
+    <div class="about-photo">
+      <div class="photo-caption">
+        <div class="photo-caption-name">Kevin Kirn</div>
+        <div class="photo-caption-title">Graphic Designer — Bowling Green, KY</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <h2 class="about-lead">Craft-first.<br>Client-focused.<br><em>Always learning.</em></h2>
+      <p class="about-body">I'm a self-taught graphic designer based in Bowling Green, Kentucky, with deep experience in beverage packaging and brand identity. What started as curiosity became a career built entirely on doing the work — learning Illustrator and Photoshop by taking on projects, making mistakes, and figuring it out.</p>
+      <p class="about-body">My specialty is packaging design for the spirits and beverage industry. I've worked on labels for distilleries, ready-to-drink brands, and craft beverages — understanding not just how to make something look great, but how to make it survive the print process and sell on shelf.</p>
+      <p class="about-body">Today I layer AI tools like Adobe Firefly and Midjourney into my workflow — not to replace the craft, but to explore more ideas faster and deliver better results for every client.</p>
+
+      <div class="skills-section">
+        <p class="skills-label">Skills & Tools</p>
+        <div class="skills-grid">
+          <div class="skill-tag"><span class="skill-dot"></span>Adobe Illustrator</div>
+          <div class="skill-tag"><span class="skill-dot"></span>Adobe Photoshop</div>
+          <div class="skill-tag"><span class="skill-dot"></span>Beverage Packaging</div>
+          <div class="skill-tag"><span class="skill-dot"></span>Brand Identity</div>
+          <div class="skill-tag"><span class="skill-dot"></span>Print Production</div>
+          <div class="skill-tag"><span class="skill-dot"></span>Label Design</div>
+          <div class="skill-tag"><span class="skill-dot"></span>Adobe Firefly / AI</div>
+          <div class="skill-tag"><span class="skill-dot"></span>Midjourney</div>
+          <div class="skill-tag"><span class="skill-dot"></span>Embroidery Design</div>
+          <div class="skill-tag"><span class="skill-dot"></span>Presentation Design</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0; background:#080808;">
+  <div class="values-section reveal">
+    <p class="section-label">How I work</p>
+    <div class="values-grid">
+      <div class="value-item">
+        <div class="value-num">01</div>
+        <div class="value-title">Craft Over Templates</div>
+        <p class="value-desc">Every project starts from scratch. I don't recycle solutions — I build the right one for your brand.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-num">02</div>
+        <div class="value-title">Print-Ready, Always</div>
+        <p class="value-desc">Files that work. Properly set up for production from day one — no surprises at the printer.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-num">03</div>
+        <div class="value-title">Communication First</div>
+        <p class="value-desc">Clear briefs, honest feedback, and no disappearing acts. You'll always know where your project stands.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="experience-section reveal">
+    <p class="section-label">Selected Experience</p>
+    <div class="exp-item">
+      <div class="exp-year">2022–<br>Present</div>
+      <div>
+        <div class="exp-title">Freelance Graphic Designer</div>
+        <div class="exp-co">Kirn Kollection</div>
+        <p class="exp-desc">Packaging and brand identity work for spirits brands, beverage companies, and local businesses. Projects include Calumet Farm, Bird Dog Whiskey, Slow & Low, Ten Ball, and Marfanista.</p>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-year">WKU</div>
+      <div>
+        <div class="exp-title">Brand Design</div>
+        <div class="exp-co">Western Kentucky University</div>
+        <p class="exp-desc">Design project for WKU — print and brand collateral. Replace this with your actual WKU project details.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <p class="cta-strip-label">Open to opportunities</p>
+  <h2 class="cta-strip-heading reveal">Let's work<br><em>together.</em></h2>
+  <a href="contact.html" class="cta-btn">Get In Touch →</a>
+</section>
+
+<footer>
+  <div class="footer-logo">Kevin Kirn</div>
+  <p class="footer-copy">© 2026 Kirn Kollection — Bowling Green, KY</p>
+  <ul class="footer-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">LinkedIn</a></li>
+    <li><a href="#">Behance</a></li>
+  </ul>
+</footer>
+
+<script>
+  const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  function anim(){cursor.style.left=mx+'px';cursor.style.top=my+'px';rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);}
+  anim();
+  document.querySelectorAll('.reveal').forEach(r=>new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1}).observe(r));
+</script>
+</body>
+</html>

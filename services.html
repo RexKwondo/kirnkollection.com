@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Kevin Kirn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .services-full { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(244,241,235,0.08); }
+  .service-full-item {
+    background: var(--black); padding: 64px 56px;
+    transition: background 0.3s; position: relative; overflow: hidden;
+  }
+  .service-full-item::after { content:''; position:absolute; top:0; left:0; bottom:0; width:2px; background:var(--accent); transform:scaleY(0); transform-origin:top; transition:transform 0.4s; }
+  .service-full-item:hover { background: var(--mid); }
+  .service-full-item:hover::after { transform:scaleY(1); }
+  .sfn { font-family:var(--font-display); font-size:64px; color:rgba(200,169,110,0.15); line-height:1; margin-bottom:28px; transition:color 0.3s; }
+  .service-full-item:hover .sfn { color:rgba(200,169,110,0.4); }
+  .sf-title { font-family:var(--font-display); font-size:32px; letter-spacing:0.04em; margin-bottom:20px; }
+  .sf-desc { font-size:15px; line-height:1.8; color:rgba(244,241,235,0.6); margin-bottom:28px; }
+  .sf-list { list-style:none; }
+  .sf-list li { font-size:13px; color:var(--muted); padding:8px 0; border-bottom:1px solid rgba(244,241,235,0.06); display:flex; align-items:center; gap:10px; }
+  .sf-list li::before { content:''; width:4px; height:4px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+  .process-full { margin-top:100px; }
+  .process-row { display:grid; grid-template-columns:120px 1fr; gap:60px; padding:48px 0; border-top:1px solid rgba(244,241,235,0.08); align-items:start; }
+  .process-big-num { font-family:var(--font-display); font-size:80px; color:rgba(200,169,110,0.2); line-height:1; }
+  .process-content-title { font-family:var(--font-display); font-size:28px; letter-spacing:0.04em; margin-bottom:14px; }
+  .process-content-desc { font-size:15px; line-height:1.8; color:rgba(244,241,235,0.6); }
+  .pricing-note {
+    margin-top:80px; padding:48px 56px;
+    border:1px solid rgba(200,169,110,0.2);
+    border-radius:4px;
+    display:grid; grid-template-columns:1fr auto; align-items:center; gap:40px;
+  }
+  .pricing-note h3 { font-family:var(--font-display); font-size:28px; letter-spacing:0.04em; margin-bottom:10px; }
+  .pricing-note p { font-size:14px; line-height:1.7; color:rgba(244,241,235,0.6); }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">Kevin Kirn</a>
+  <ul class="nav-links">
+    <li><a href="work.html">Work</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <p class="page-hero-label">Services</p>
+  <h1 class="page-hero-title" style="opacity:0;animation:fadeUp 0.8s 0.3s forwards;">What I<br>Offer</h1>
+  <p class="page-hero-sub" style="opacity:0;animation:fadeUp 0.8s 0.5s forwards;">Design services for brands that want to look like they mean it — from first concept to final file.</p>
+</div>
+
+<section class="section">
+  <div class="services-full reveal">
+    <div class="service-full-item">
+      <div class="sfn">01</div>
+      <div class="sf-title">Beverage & Packaging</div>
+      <p class="sf-desc">Packaging that sells. Labels and containers designed to catch the eye on shelf and hold up through production. Spirits, RTD, craft beverage, and more.</p>
+      <ul class="sf-list">
+        <li>Bottle & can label design</li>
+        <li>Full packaging systems</li>
+        <li>Dieline setup & production files</li>
+        <li>Multiple SKU rollouts</li>
+        <li>Printer-ready deliverables</li>
+      </ul>
+    </div>
+    <div class="service-full-item">
+      <div class="sfn">02</div>
+      <div class="sf-title">Brand Identity</div>
+      <p class="sf-desc">A complete brand system that holds together everywhere — from your website to your packaging to your signage. Built to last, not just look good at launch.</p>
+      <ul class="sf-list">
+        <li>Logo design & variations</li>
+        <li>Color palette & typography</li>
+        <li>Brand guidelines document</li>
+        <li>Icon & pattern systems</li>
+        <li>Application examples</li>
+      </ul>
+    </div>
+    <div class="service-full-item">
+      <div class="sfn">03</div>
+      <div class="sf-title">Print & Layout</div>
+      <p class="sf-desc">Print collateral that represents your brand at its best. Menus, brochures, posters, signage — built for production and designed to impress in person.</p>
+      <ul class="sf-list">
+        <li>Brochures & sell sheets</li>
+        <li>Menu design</li>
+        <li>Posters & signage</li>
+        <li>Event materials</li>
+        <li>CMYK/print-ready files</li>
+      </ul>
+    </div>
+    <div class="service-full-item">
+      <div class="sfn">04</div>
+      <div class="sf-title">Presentations</div>
+      <p class="sf-desc">Pitch decks and branded slide templates that make your ideas land. Whether you need a one-time deck or a reusable template your whole team can use.</p>
+      <ul class="sf-list">
+        <li>Pitch deck design</li>
+        <li>Branded PowerPoint templates</li>
+        <li>Keynote & Google Slides</li>
+        <li>Investor decks</li>
+        <li>Sales presentations</li>
+      </ul>
+    </div>
+    <div class="service-full-item">
+      <div class="sfn">05</div>
+      <div class="sf-title">AI Art Direction</div>
+      <p class="sf-desc">Get more concepts faster. I use Midjourney and Adobe Firefly to explore more visual directions in less time — then refine the best ones with craft and precision.</p>
+      <ul class="sf-list">
+        <li>Concept exploration & moodboards</li>
+        <li>AI-generated imagery, art directed</li>
+        <li>Style development</li>
+        <li>Campaign visual concepts</li>
+        <li>Faster turnaround on revisions</li>
+      </ul>
+    </div>
+    <div class="service-full-item">
+      <div class="sfn">06</div>
+      <div class="sf-title">Embroidery & Merch</div>
+      <p class="sf-desc">Apparel graphics, patch designs, and merchandise artwork built for production from day one. Clean files that your embroiderer or screen printer can actually use.</p>
+      <ul class="sf-list">
+        <li>Embroidery-ready artwork</li>
+        <li>Patch & badge design</li>
+        <li>Screen print graphics</li>
+        <li>Merch line design</li>
+        <li>Production file setup</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="process-full reveal">
+    <p class="section-label">The Process</p>
+    <div class="process-row">
+      <div class="process-big-num">01</div>
+      <div>
+        <div class="process-content-title">Discovery & Brief</div>
+        <p class="process-content-desc">We start with a conversation. I learn your brand, your audience, your competition, and what success looks like for you. From there I build a clear creative brief so we're aligned before any design work begins.</p>
+      </div>
+    </div>
+    <div class="process-row">
+      <div class="process-big-num">02</div>
+      <div>
+        <div class="process-content-title">Concept Development</div>
+        <p class="process-content-desc">Using AI tools for rapid ideation alongside traditional design thinking, I develop multiple visual directions. You see more options in less time — without sacrificing the craft that makes them worth looking at.</p>
+      </div>
+    </div>
+    <div class="process-row">
+      <div class="process-big-num">03</div>
+      <div>
+        <div class="process-content-title">Refinement & Revisions</div>
+        <p class="process-content-desc">Once we've chosen a direction, I build it out fully in Illustrator and Photoshop. You get structured revision rounds to dial in every detail until it's exactly right.</p>
+      </div>
+    </div>
+    <div class="process-row">
+      <div class="process-big-num">04</div>
+      <div>
+        <div class="process-content-title">Delivery & Handoff</div>
+        <p class="process-content-desc">Final files delivered organized, labeled, and ready for production. Every format you need — print-ready PDFs, editable source files, web exports. No hunting for the right file at the wrong moment.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pricing-note reveal">
+    <div>
+      <h3>Custom Pricing for Every Project</h3>
+      <p>Every project is scoped individually based on complexity, timeline, and deliverables. I don't do one-size-fits-all packages — you pay for what you actually need. Get in touch with a brief overview of your project and I'll come back with a clear proposal.</p>
+    </div>
+    <a href="contact.html" class="cta-btn" style="white-space:nowrap;">Get a Quote →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Kevin Kirn</div>
+  <p class="footer-copy">© 2026 Kirn Kollection — Bowling Green, KY</p>
+  <ul class="footer-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">LinkedIn</a></li>
+    <li><a href="#">Behance</a></li>
+  </ul>
+</footer>
+
+<script>
+  const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  function anim(){cursor.style.left=mx+'px';cursor.style.top=my+'px';rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);}
+  anim();
+  document.querySelectorAll('.reveal').forEach(r=>new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1}).observe(r));
+</script>
+</body>
+</html>

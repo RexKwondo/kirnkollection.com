@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slow &amp; Low — Kevin Kirn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .project-hero-full {
+    height: 80vh; min-height: 560px;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding: 0 48px 72px;
+    position:relative; overflow:hidden;
+    background: linear-gradient(135deg, #0d1a1c 0%, #0f3035 50%, #070f14 100%);
+  }
+  .project-hero-full::before { content:'SLOW & LOW'; position:absolute; right:-20px; top:50%; transform:translateY(-50%); font-family:var(--font-display); font-size:22vw; color:rgba(200,169,110,0.04); letter-spacing:0.05em; white-space:nowrap; pointer-events:none; }
+  .project-meta { display:flex; gap:48px; margin-bottom:32px; opacity:0; animation:fadeUp 0.7s 0.2s forwards; }
+  .meta-item { display:flex; flex-direction:column; gap:4px; }
+  .meta-label { font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:rgba(200,169,110,0.6); }
+  .meta-value { font-size:14px; color:rgba(244,241,235,0.8); }
+  .project-hero-title { font-family:var(--font-display); font-size:clamp(64px,12vw,160px); line-height:0.88; letter-spacing:0.02em; opacity:0; animation:fadeUp 0.8s 0.3s forwards; }
+  .project-hero-title em { font-style:normal; color:var(--accent); display:block; }
+
+  .project-intro { display:grid; grid-template-columns:1fr 2fr; gap:80px; align-items:start; }
+  .pi-label { font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--accent); margin-bottom:20px; }
+  .pi-title { font-family:var(--font-display); font-size:40px; letter-spacing:0.03em; margin-bottom:0; }
+  .pi-body { font-size:16px; line-height:1.9; color:rgba(244,241,235,0.65); margin-bottom:24px; }
+  .pi-tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+  .pi-tag { font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); padding:6px 14px; border:1px solid rgba(200,169,110,0.3); border-radius:2px; }
+
+  /* Image grid */
+  .img-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:80px 0; }
+  .img-grid-3 { display:grid; grid-template-columns:2fr 1fr 1fr; gap:16px; margin:16px 0; }
+  .img-placeholder {
+    border-radius:4px; overflow:hidden;
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); letter-spacing:0.05em;
+  }
+  .img-placeholder .img-label { position:absolute; bottom:16px; left:16px; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(244,241,235,0.4); }
+  .ip-tall { aspect-ratio:3/4; }
+  .ip-wide { aspect-ratio:16/9; }
+  .ip-sq { aspect-ratio:1; }
+  .ip-1 { background:linear-gradient(135deg,#0d1a1c,#0f3035); }
+  .ip-2 { background:linear-gradient(145deg,#0d2a2a,#0f3e3e); }
+  .ip-3 { background:linear-gradient(120deg,#081818,#0a2828); }
+  .ip-4 { background:linear-gradient(160deg,#0a2020,#0f3535); }
+  .ip-5 { background:linear-gradient(135deg,#0d2020,#123030); }
+  .ip-icon { font-size:clamp(24px,4vw,48px); color:rgba(200,169,110,0.15); }
+
+  .challenge-solution { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(244,241,235,0.08); margin:80px 0; }
+  .cs-item { background:var(--black); padding:56px 48px; }
+  .cs-label { font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--accent); margin-bottom:20px; }
+  .cs-title { font-family:var(--font-display); font-size:28px; letter-spacing:0.04em; margin-bottom:20px; }
+  .cs-body { font-size:15px; line-height:1.8; color:rgba(244,241,235,0.6); }
+
+  .results-row { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(244,241,235,0.08); border:1px solid rgba(244,241,235,0.08); }
+  .result-item { background:var(--black); padding:48px 40px; text-align:center; }
+  .result-num { font-family:var(--font-display); font-size:64px; color:var(--accent); line-height:1; margin-bottom:8px; }
+  .result-label { font-size:12px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">Kevin Kirn</a>
+  <ul class="nav-links">
+    <li><a href="work.html" class="active">Work</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="project-hero-full">
+  <div class="project-meta">
+    <div class="meta-item"><span class="meta-label">Client</span><span class="meta-value">Slow &amp; Low</span></div>
+    <div class="meta-item"><span class="meta-label">Category</span><span class="meta-value">Packaging / Label Design</span></div>
+    <div class="meta-item"><span class="meta-label">Deliverable</span><span class="meta-value">Bottle Labels, Brand Assets</span></div>
+  </div>
+  <h1 class="project-hero-title">Slow &amp;<br><em>Low</em></h1>
+</div>
+
+<section class="section">
+  <div class="project-intro reveal">
+    <div>
+      <p class="pi-label">Overview</p>
+      <h2 class="pi-title">The Project</h2>
+    </div>
+    <div>
+      <p class="pi-body">Add your Calumet project description here. Describe the brief — what did the client need? What was the challenge? What made this project interesting? Two or three sentences about the brand and what they were trying to achieve.</p>
+      <p class="pi-body">Then describe your approach. What creative decisions did you make and why? How did the final design solve the problem? This is what hiring managers and clients read — it shows you think strategically, not just execute.</p>
+      <div class="pi-tags">
+        <span class="pi-tag">Label Design</span>
+        <span class="pi-tag">Packaging</span>
+        <span class="pi-tag">Brand Identity</span>
+        <span class="pi-tag">Print Production</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image grid - replace background colors with your actual images using CSS background-image -->
+  <div class="img-grid-2 reveal">
+    <div class="img-placeholder ip-tall ip-1">
+      <span class="ip-icon">LABEL</span>
+      <span class="img-label">Front Label — Replace with your image</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="img-placeholder ip-sq ip-2">
+        <span class="ip-icon">DETAIL</span>
+        <span class="img-label">Label Detail</span>
+      </div>
+      <div class="img-placeholder ip-sq ip-3">
+        <span class="ip-icon">BACK</span>
+        <span class="img-label">Back Label</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="challenge-solution reveal">
+    <div class="cs-item">
+      <p class="cs-label">The Challenge</p>
+      <h3 class="cs-title">What the project needed to solve</h3>
+      <p class="cs-body">Describe the design problem here. What constraints were you working with? What did the client need to communicate? What was the competitive landscape like? Replace this with your actual project details — the more specific, the better.</p>
+    </div>
+    <div class="cs-item" style="background:var(--mid);">
+      <p class="cs-label">The Solution</p>
+      <h3 class="cs-title">How design solved it</h3>
+      <p class="cs-body">Describe your creative solution here. What visual decisions did you make? Typography, color, illustration style, hierarchy — what choices moved the needle? Explain your thinking like you're in a design review. This is gold for job interviews.</p>
+    </div>
+  </div>
+
+  <div class="img-grid-3 reveal">
+    <div class="img-placeholder ip-wide ip-4" style="aspect-ratio:auto;min-height:280px;">
+      <span class="ip-icon">FULL VIEW</span>
+      <span class="img-label">Full Packaging Shot</span>
+    </div>
+    <div class="img-placeholder ip-sq ip-5">
+      <span class="ip-icon">ALT</span>
+      <span class="img-label">Alternate SKU</span>
+    </div>
+    <div class="img-placeholder ip-sq ip-1">
+      <span class="ip-icon">MOCK</span>
+      <span class="img-label">Mockup</span>
+    </div>
+  </div>
+
+  <div class="results-row reveal">
+    <div class="result-item">
+      <div class="result-num">3</div>
+      <div class="result-label">Label Variants</div>
+    </div>
+    <div class="result-item">
+      <div class="result-num">100%</div>
+      <div class="result-label">Print Ready</div>
+    </div>
+    <div class="result-item">
+      <div class="result-num">✓</div>
+      <div class="result-label">Client Approved</div>
+    </div>
+  </div>
+</section>
+
+<div class="project-nav">
+  <a href="work.html" class="project-nav-item">
+    <span class="pnav-arrow">←</span>
+    <p class="pnav-dir">Back to</p>
+    <p class="pnav-title">All Work</p>
+  </a>
+  <a href="birddog.html" class="project-nav-item" style="text-align:right;">
+    <p class="pnav-dir">Next Project</p>
+    <p class="pnav-title">Slow & Low</p>
+    <span class="pnav-arrow">→</span>
+  </a>
+</div>
+
+<footer>
+  <div class="footer-logo">Kevin Kirn</div>
+  <p class="footer-copy">© 2026 Kirn Kollection — Bowling Green, KY</p>
+  <ul class="footer-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">LinkedIn</a></li>
+    <li><a href="#">Behance</a></li>
+  </ul>
+</footer>
+
+<script>
+  const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  function anim(){cursor.style.left=mx+'px';cursor.style.top=my+'px';rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);}
+  anim();
+  document.querySelectorAll('.reveal').forEach(r=>new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1}).observe(r));
+</script>
+</body>
+</html>

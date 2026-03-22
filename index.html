@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kevin Kirn — Graphic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .hero {
+    height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 72px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(200,169,110,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(212,88,58,0.06) 0%, transparent 60%);
+  }
+  .hero-line {
+    position: absolute; top: 0; bottom: 0; left: 55%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent 0%, rgba(200,169,110,0.2) 30%, rgba(200,169,110,0.2) 70%, transparent 100%);
+  }
+  .hero-tag { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+  .hero-title { font-family: var(--font-display); font-size: clamp(80px, 14vw, 180px); line-height: 0.88; letter-spacing: 0.02em; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
+  .hero-title em { font-style: normal; color: var(--accent); display: block; }
+  .hero-sub { margin-top: 32px; display: flex; align-items: center; gap: 40px; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
+  .hero-sub p { font-size: 14px; line-height: 1.7; color: rgba(244,241,235,0.55); max-width: 320px; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--white); text-decoration: none; white-space: nowrap; border-bottom: 1px solid var(--accent); padding-bottom: 4px; transition: color 0.2s, gap 0.2s; }
+  .hero-cta:hover { color: var(--accent); gap: 18px; }
+  .hero-scroll { position: absolute; right: 48px; bottom: 72px; display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: 0; animation: fadeIn 1s 1s forwards; }
+  .hero-scroll span { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); writing-mode: vertical-rl; }
+  .scroll-line { width: 1px; height: 60px; background: linear-gradient(to bottom, var(--accent), transparent); }
+
+  /* About strip */
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .intro-label { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+  .intro-heading { font-family: var(--font-display); font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: 0.03em; margin-bottom: 32px; }
+  .intro-heading em { font-style: normal; color: var(--accent); }
+  .intro-body { font-size: 16px; line-height: 1.8; color: rgba(244,241,235,0.65); margin-bottom: 28px; }
+  .intro-stats { display: flex; gap: 48px; border-top: 1px solid rgba(244,241,235,0.1); padding-top: 40px; margin-top: 40px; }
+  .stat-num { font-family: var(--font-display); font-size: 52px; color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  .intro-visual { position: relative; height: 480px; }
+  .intro-card { position: absolute; background: var(--mid); border: 1px solid rgba(200,169,110,0.15); border-radius: 4px; overflow: hidden; transition: transform 0.4s; }
+  .intro-card:hover { transform: scale(1.02); }
+  .card-1 { width: 68%; top: 0; right: 0; height: 55%; }
+  .card-2 { width: 52%; bottom: 0; left: 0; height: 48%; }
+  .card-inner { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; position: relative; overflow: hidden; }
+  .card-inner-1 { background: linear-gradient(135deg, #1a1a1a 0%, #2a2412 100%); }
+  .card-inner-2 { background: linear-gradient(135deg, #0d1c1a 0%, #0f3530 100%); }
+  .card-inner::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 30%, rgba(200,169,110,0.12) 0%, transparent 60%); }
+  .card-tag-sm { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; position: relative; }
+  .card-title-sm { font-family: var(--font-display); font-size: 28px; color: var(--white); position: relative; letter-spacing: 0.05em; }
+
+  /* Services */
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; border-bottom: 1px solid rgba(244,241,235,0.08); padding-bottom: 40px; }
+  .services-header h2 { font-family: var(--font-display); font-size: clamp(36px, 5vw, 60px); letter-spacing: 0.03em; }
+  .services-header p { font-size: 13px; color: var(--muted); max-width: 260px; text-align: right; line-height: 1.7; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(244,241,235,0.08); border: 1px solid rgba(244,241,235,0.08); }
+  .service-item { background: var(--black); padding: 48px 40px; transition: background 0.3s; position: relative; overflow: hidden; }
+  .service-item::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .service-item:hover { background: var(--mid); }
+  .service-item:hover::after { transform: scaleX(1); }
+  .service-num { font-family: var(--font-display); font-size: 48px; color: rgba(200,169,110,0.2); line-height: 1; margin-bottom: 24px; transition: color 0.3s; }
+  .service-item:hover .service-num { color: rgba(200,169,110,0.5); }
+  .service-name { font-family: var(--font-display); font-size: 24px; letter-spacing: 0.05em; margin-bottom: 14px; }
+  .service-desc { font-size: 13px; line-height: 1.7; color: rgba(244,241,235,0.5); }
+
+  /* Portfolio grid */
+  .portfolio-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+  .portfolio-header h2 { font-family: var(--font-display); font-size: clamp(36px, 5vw, 60px); letter-spacing: 0.03em; }
+  .see-all { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(200,169,110,0.4); padding-bottom: 2px; transition: border-color 0.2s; }
+  .see-all:hover { border-color: var(--accent); }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
+  .project-tile { background: var(--mid); border-radius: 4px; overflow: hidden; position: relative; aspect-ratio: 1; text-decoration: none; display: block; }
+  .project-tile:nth-child(1) { grid-column: span 3; grid-row: span 2; aspect-ratio: auto; }
+  .project-tile:nth-child(2) { grid-column: span 2; }
+  .project-tile:nth-child(3) { grid-column: span 3; }
+  .project-tile:nth-child(4) { grid-column: span 2; }
+  .project-tile:nth-child(5) { grid-column: span 3; }
+  .project-tile:nth-child(6) { grid-column: span 2; }
+  .project-tile:nth-child(7) { grid-column: span 3; }
+  .project-tile:nth-child(8) { grid-column: span 2; }
+  .tile-bg { width: 100%; height: 100%; min-height: 180px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; transition: transform 0.5s; }
+  .project-tile:hover .tile-bg { transform: scale(1.04); }
+  .tile-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,0.85) 0%, transparent 60%); opacity: 0; transition: opacity 0.3s; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; }
+  .project-tile:hover .tile-overlay { opacity: 1; }
+  .tile-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .tile-name { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.05em; color: var(--white); }
+  .tile-icon { font-family: var(--font-display); font-size: clamp(32px, 5vw, 56px); letter-spacing: 0.08em; color: rgba(244,241,235,0.12); }
+  .t1 { background: linear-gradient(135deg, #1c1008 0%, #3d2510 100%); }
+  .t2 { background: linear-gradient(135deg, #0d1a1c 0%, #0f3035 100%); }
+  .t3 { background: linear-gradient(135deg, #1a0d0d 0%, #3b1a12 100%); }
+  .t4 { background: linear-gradient(135deg, #141408 0%, #2e2c10 100%); }
+  .t5 { background: linear-gradient(135deg, #0a0f1a 0%, #121c35 100%); }
+  .t6 { background: linear-gradient(135deg, #0f150f 0%, #1c2e15 100%); }
+  .t7 { background: linear-gradient(135deg, #1a1018 0%, #2e1430 100%); }
+  .t8 { background: linear-gradient(135deg, #1a1208 0%, #352710 100%); }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">Kevin Kirn</a>
+  <ul class="nav-links">
+    <li><a href="work.html">Work</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <p class="hero-tag">Graphic Designer — Bowling Green, KY</p>
+  <h1 class="hero-title">Kirn<br><em>Kollection</em></h1>
+  <div class="hero-sub">
+    <p>Beverage labels, brand identity, and print design — elevated by AI-powered creative direction.</p>
+    <a href="work.html" class="hero-cta">View Work →</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Brand Identity</span><span class="marquee-dot">✦</span>
+    <span>Beverage Labels</span><span class="marquee-dot">✦</span>
+    <span>Print Design</span><span class="marquee-dot">✦</span>
+    <span>Packaging</span><span class="marquee-dot">✦</span>
+    <span>Presentations</span><span class="marquee-dot">✦</span>
+    <span>Art Direction</span><span class="marquee-dot">✦</span>
+    <span>AI-Powered Design</span><span class="marquee-dot">✦</span>
+    <span>Brand Identity</span><span class="marquee-dot">✦</span>
+    <span>Beverage Labels</span><span class="marquee-dot">✦</span>
+    <span>Print Design</span><span class="marquee-dot">✦</span>
+    <span>Packaging</span><span class="marquee-dot">✦</span>
+    <span>Presentations</span><span class="marquee-dot">✦</span>
+    <span>Art Direction</span><span class="marquee-dot">✦</span>
+    <span>AI-Powered Design</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- About strip -->
+<section class="section reveal">
+  <div class="intro">
+    <div>
+      <p class="intro-label">About Kevin Kirn</p>
+      <h2 class="intro-heading">Design that<br>moves <em>product</em></h2>
+      <p class="intro-body">Self-taught designer with deep experience in beverage packaging, brand identity, and print. Based in Bowling Green, KY — working with brands that need design that doesn't just look good, it sells.</p>
+      <p class="intro-body">I combine years of hands-on Adobe Illustrator and Photoshop expertise with AI tools to deliver more concepts, faster — without sacrificing the craft.</p>
+      <a href="about.html" class="hero-cta" style="font-size:12px;">More about me →</a>
+      <div class="intro-stats">
+        <div><div class="stat-num">8+</div><div class="stat-label">Brand Projects</div></div>
+        <div><div class="stat-num">AI</div><div class="stat-label">Enhanced Workflow</div></div>
+        <div><div class="stat-num">KY</div><div class="stat-label">Based, Remote-Ready</div></div>
+      </div>
+    </div>
+    <div class="intro-visual">
+      <div class="intro-card card-1"><div class="card-inner card-inner-1"><div class="card-tag-sm">Featured Work</div><div class="card-title-sm">Calumet Distillery</div></div></div>
+      <div class="intro-card card-2"><div class="card-inner card-inner-2"><div class="card-tag-sm">Packaging</div><div class="card-title-sm">Slow & Low</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="section" style="padding-top:40px; padding-bottom:100px;">
+  <div class="services-header reveal">
+    <h2>What I Do</h2>
+    <p>From concept to print-ready files — every project gets full creative attention.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-item"><div class="service-num">01</div><div class="service-name">Beverage & Packaging</div><p class="service-desc">Labels, bottles, cans. Designed to stand out on shelf and survive print production.</p></div>
+    <div class="service-item"><div class="service-num">02</div><div class="service-name">Brand Identity</div><p class="service-desc">Logo systems, color palettes, and brand guidelines that hold together everywhere.</p></div>
+    <div class="service-item"><div class="service-num">03</div><div class="service-name">Print & Layout</div><p class="service-desc">Brochures, menus, posters, and marketing collateral — press-ready, every time.</p></div>
+    <div class="service-item"><div class="service-num">04</div><div class="service-name">Presentations</div><p class="service-desc">Pitch decks and branded PowerPoint templates that make ideas impossible to ignore.</p></div>
+    <div class="service-item"><div class="service-num">05</div><div class="service-name">AI Art Direction</div><p class="service-desc">Faster concept exploration using Midjourney and Firefly — directed by a trained eye.</p></div>
+    <div class="service-item"><div class="service-num">06</div><div class="service-name">Embroidery & Merch</div><p class="service-desc">Apparel graphics and patch designs built for production from day one.</p></div>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<section class="section" style="background:#080808; padding-top:80px;">
+  <div class="portfolio-header reveal">
+    <h2>Selected Work</h2>
+    <a href="work.html" class="see-all">View All Projects</a>
+  </div>
+  <div class="portfolio-grid reveal">
+    <a href="calumet.html" class="project-tile"><div class="tile-bg t1"><div class="tile-icon">CALUMET</div><div class="tile-overlay"><div class="tile-label">Distillery / Packaging</div><div class="tile-name">Calumet Farm</div></div></div></a>
+    <a href="slowandlow.html" class="project-tile"><div class="tile-bg t2"><div class="tile-icon">S&L</div><div class="tile-overlay"><div class="tile-label">Whiskey / Label</div><div class="tile-name">Slow & Low</div></div></div></a>
+    <a href="birddog.html" class="project-tile"><div class="tile-bg t3"><div class="tile-icon">BIRD DOG</div><div class="tile-overlay"><div class="tile-label">Spirits / Packaging</div><div class="tile-name">Bird Dog</div></div></div></a>
+    <a href="tenball.html" class="project-tile"><div class="tile-bg t4"><div class="tile-icon">10</div><div class="tile-overlay"><div class="tile-label">Beverage / Cans</div><div class="tile-name">Ten Ball</div></div></div></a>
+    <a href="tenball.html" class="project-tile"><div class="tile-bg t5"><div class="tile-icon">MRF</div><div class="tile-overlay"><div class="tile-label">Brand Identity</div><div class="tile-name">Marfanista</div></div></div></a>
+    <a href="work.html" class="project-tile"><div class="tile-bg t6"><div class="tile-icon">WKU</div><div class="tile-overlay"><div class="tile-label">University / Print</div><div class="tile-name">WKU Project</div></div></div></a>
+    <a href="work.html" class="project-tile"><div class="tile-bg t7"><div class="tile-icon">EXP</div><div class="tile-overlay"><div class="tile-label">Experiential</div><div class="tile-name">Events & Activation</div></div></div></a>
+    <a href="work.html" class="project-tile"><div class="tile-bg t8"><div class="tile-icon">EMB</div><div class="tile-overlay"><div class="tile-label">Apparel / Embroidery</div><div class="tile-name">Embroidery Work</div></div></div></a>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <p class="cta-strip-label">Let's build something</p>
+  <h2 class="cta-strip-heading reveal">Ready to<br><em>stand out?</em></h2>
+  <a href="contact.html" class="cta-btn">Get In Touch →</a>
+</section>
+
+<footer>
+  <div class="footer-logo">Kevin Kirn</div>
+  <p class="footer-copy">© 2026 Kirn Kollection — Bowling Green, KY</p>
+  <ul class="footer-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">LinkedIn</a></li>
+    <li><a href="#">Behance</a></li>
+  </ul>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  function anim(){cursor.style.left=mx+'px';cursor.style.top=my+'px';rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);}
+  anim();
+  const reveals=document.querySelectorAll('.reveal');
+  new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1}).observe||reveals.forEach(r=>new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1}).observe(r));
+  reveals.forEach(r=>new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1}).observe(r));
+</script>
+</body>
+</html>

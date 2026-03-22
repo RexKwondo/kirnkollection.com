@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Kevin Kirn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:start; }
+  .contact-info-title { font-family:var(--font-display); font-size:clamp(48px,7vw,88px); line-height:0.92; letter-spacing:0.02em; margin-bottom:40px; }
+  .contact-info-title em { font-style:normal; color:var(--accent); }
+  .contact-info-body { font-size:16px; line-height:1.8; color:rgba(244,241,235,0.6); margin-bottom:56px; }
+  .contact-details { display:flex; flex-direction:column; gap:24px; }
+  .contact-detail-item { display:flex; flex-direction:column; gap:4px; }
+  .cd-label { font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:var(--accent); }
+  .cd-value { font-size:16px; color:var(--white); text-decoration:none; transition:color 0.2s; }
+  .cd-value:hover { color:var(--accent); }
+  .social-row { display:flex; gap:24px; margin-top:48px; padding-top:48px; border-top:1px solid rgba(244,241,235,0.08); }
+  .social-link { font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(244,241,235,0.5); text-decoration:none; padding-bottom:2px; border-bottom:1px solid transparent; transition:color 0.2s, border-color 0.2s; }
+  .social-link:hover { color:var(--accent); border-color:var(--accent); }
+  /* Form */
+  .contact-form { display:flex; flex-direction:column; gap:24px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .form-group { display:flex; flex-direction:column; gap:8px; }
+  .form-label { font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); }
+  .form-input, .form-textarea, .form-select {
+    background:transparent;
+    border:1px solid rgba(244,241,235,0.15);
+    border-radius:2px;
+    padding:16px 20px;
+    font-family:var(--font-body);
+    font-size:15px; font-weight:300;
+    color:var(--white);
+    transition:border-color 0.2s;
+    outline:none;
+    width:100%;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus { border-color:var(--accent); }
+  .form-input::placeholder, .form-textarea::placeholder { color:rgba(244,241,235,0.25); }
+  .form-textarea { min-height:160px; resize:vertical; }
+  .form-select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c8a96e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 20px center; cursor:pointer; }
+  .form-select option { background:var(--black); }
+  .form-submit { margin-top:8px; }
+  .submit-btn {
+    width:100%; padding:20px;
+    background:var(--accent); color:var(--black);
+    font-family:var(--font-body); font-size:13px; font-weight:500;
+    letter-spacing:0.2em; text-transform:uppercase;
+    border:none; border-radius:2px; cursor:none;
+    transition:background 0.2s, letter-spacing 0.2s;
+  }
+  .submit-btn:hover { background:#d4b97a; letter-spacing:0.25em; }
+  .form-note { font-size:12px; color:var(--muted); line-height:1.6; margin-top:4px; }
+  .availability-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:8px 16px;
+    border:1px solid rgba(100,200,120,0.3);
+    border-radius:2px;
+    margin-bottom:32px;
+  }
+  .avail-dot { width:8px; height:8px; border-radius:50%; background:#64c878; animation:pulse 2s infinite; }
+  .avail-text { font-size:12px; letter-spacing:0.15em; text-transform:uppercase; color:#64c878; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">Kevin Kirn</a>
+  <ul class="nav-links">
+    <li><a href="work.html">Work</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <p class="page-hero-label">Contact</p>
+  <h1 class="page-hero-title" style="opacity:0;animation:fadeUp 0.8s 0.3s forwards;">Let's<br>Talk</h1>
+  <p class="page-hero-sub" style="opacity:0;animation:fadeUp 0.8s 0.5s forwards;">Tell me about your project. I'll come back with a clear proposal — usually within 24 hours.</p>
+</div>
+
+<section class="section">
+  <div class="contact-grid reveal">
+    <div>
+      <div class="availability-badge">
+        <span class="avail-dot"></span>
+        <span class="avail-text">Available for work</span>
+      </div>
+      <h2 class="contact-info-title">Start a<br><em>project.</em></h2>
+      <p class="contact-info-body">Whether you need packaging for a new product launch, a brand refresh, or a complete identity from scratch — I'd love to hear about it. Remote-friendly, based in Bowling Green, KY.</p>
+      <div class="contact-details">
+        <div class="contact-detail-item">
+          <span class="cd-label">Email</span>
+          <a href="mailto:hello@kirnkollection.com" class="cd-value">hello@kirnkollection.com</a>
+        </div>
+        <div class="contact-detail-item">
+          <span class="cd-label">Location</span>
+          <span class="cd-value">Bowling Green, KY — Remote Friendly</span>
+        </div>
+        <div class="contact-detail-item">
+          <span class="cd-label">Response Time</span>
+          <span class="cd-value">Within 24 hours</span>
+        </div>
+      </div>
+      <div class="social-row">
+        <a href="#" class="social-link">Instagram</a>
+        <a href="#" class="social-link">LinkedIn</a>
+        <a href="#" class="social-link">Behance</a>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" type="text" placeholder="Jane" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" type="text" placeholder="Smith" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" placeholder="jane@yourbrand.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Company / Brand</label>
+          <input class="form-input" type="text" placeholder="Your Brand Name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Project Type</label>
+          <select class="form-select">
+            <option value="" disabled selected>Select a service...</option>
+            <option>Beverage / Packaging</option>
+            <option>Brand Identity</option>
+            <option>Print & Layout</option>
+            <option>Presentation Design</option>
+            <option>AI Art Direction</option>
+            <option>Embroidery / Merch</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tell me about your project</label>
+          <textarea class="form-textarea" placeholder="What are you working on? Timeline, budget, any key details that would help me understand the scope..."></textarea>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="submit-btn">Send Message →</button>
+          <p class="form-note" style="margin-top:12px;">I'll respond within 24 hours. No spam, no mailing lists.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Kevin Kirn</div>
+  <p class="footer-copy">© 2026 Kirn Kollection — Bowling Green, KY</p>
+  <ul class="footer-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">LinkedIn</a></li>
+    <li><a href="#">Behance</a></li>
+  </ul>
+</footer>
+
+<script>
+  const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  function anim(){cursor.style.left=mx+'px';cursor.style.top=my+'px';rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);}
+  anim();
+  document.querySelectorAll('.reveal').forEach(r=>new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1}).observe(r));
+  function handleSubmit(e){e.preventDefault();const btn=e.target.querySelector('.submit-btn');btn.textContent='Message Sent ✓';btn.style.background='#2a6e3a';btn.style.letterSpacing='0.2em';}
+</script>
+</body>
+</html>
